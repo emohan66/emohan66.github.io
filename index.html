@@ -7,163 +7,507 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Developer Portfolio | Mobile Game Studio</title>
+    <title>TuncApp Studio | Indie 2D Mobile Games</title>
+    <!-- Pixel Art & Modern Fontlar -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    
     <style>
+        :root {
+            --bg-dark: #090d16;
+            --bg-card: #131b2e;
+            --border-color: #263554;
+            --neon-cyan: #38bdf8;
+            --neon-pink: #f43f5e;
+            --neon-amber: #fbbf24;
+            --neon-emerald: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
-            background-color: #0f172a;
-            color: #f8fafc;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
             line-height: 1.6;
+            /* Retro Pixel Izgara Arka Plan */
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.14) 0%, transparent 55%),
+                linear-gradient(to right, rgba(38, 53, 84, 0.25) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(38, 53, 84, 0.25) 1px, transparent 1px);
+            background-size: 100% 100%, 32px 32px, 32px 32px;
+            min-height: 100vh;
+            overflow-x: hidden;
         }
 
+        /* Hafif Retro CRT Tarama Çizgileri Efekti */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.12),
+                rgba(0, 0, 0, 0.12) 1px,
+                transparent 1px,
+                transparent 3px
+            );
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .pixel-font {
+            font-family: 'Press Start 2P', monospace;
+            letter-spacing: 1px;
+        }
+
+        /* Animasyonlar */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 15px rgba(56, 189, 248, 0.25); }
+            50% { box-shadow: 0 0 28px rgba(56, 189, 248, 0.55); }
+        }
+
+        /* Header / Üst Bölüm */
         header {
-            background: linear-gradient(135deg, #1e293b, #0f172a);
-            padding: 60px 20px;
+            padding: 75px 20px 65px;
             text-align: center;
-            border-bottom: 1px solid #334155;
+            border-bottom: 4px solid var(--border-color);
+            background: linear-gradient(180deg, rgba(19, 27, 46, 0.85) 0%, rgba(9, 13, 22, 0.95) 100%);
+            position: relative;
+        }
+
+        .studio-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(56, 189, 248, 0.12);
+            border: 2px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            padding: 8px 16px;
+            font-size: 0.7rem;
+            margin-bottom: 24px;
+            box-shadow: 4px 4px 0px #0284c7;
+        }
+
+        .hero-icon {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 20px;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 6px 12px rgba(56, 189, 248, 0.4));
         }
 
         header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-            color: #38bdf8;
+            font-size: clamp(1.6rem, 4vw, 2.6rem);
+            margin-bottom: 16px;
+            color: #ffffff;
+            text-shadow: 4px 4px 0px #0284c7;
+            line-height: 1.4;
         }
 
         header p {
-            color: #94a3b8;
+            color: var(--text-muted);
             font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 32px;
         }
 
+        /* Tüm Oyunlarımız Ana Butonu */
+        .btn-all-games {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #f43f5e, #e11d48);
+            color: #ffffff;
+            padding: 15px 28px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            border: 3px solid #fda4af;
+            box-shadow: 0 6px 0 #881337, 0 12px 24px rgba(244, 63, 94, 0.35);
+            transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+        }
+
+        .btn-all-games:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #881337, 0 16px 30px rgba(244, 63, 94, 0.5);
+            filter: brightness(1.08);
+        }
+
+        .btn-all-games:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #881337;
+        }
+
+        /* Ana Konteyner */
         .container {
-            max-width: 1100px;
-            margin: 40px auto;
+            max-width: 1140px;
+            margin: 60px auto;
             padding: 0 20px;
         }
 
-        .section-title {
-            font-size: 1.8rem;
-            margin-bottom: 30px;
+        .section-header {
             text-align: center;
-            color: #f1f5f9;
+            margin-bottom: 45px;
         }
 
+        .section-title {
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            color: var(--neon-amber);
+            text-shadow: 3px 3px 0px #78350f;
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Oyun Kartları Grid */
         .games-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 32px;
         }
 
         .game-card {
-            background-color: #1e293b;
-            border-radius: 12px;
-            padding: 24px;
-            border: 1px solid #334155;
-            transition: transform 0.2s, box-shadow 0.2s;
+            background-color: var(--bg-card);
+            border: 3px solid var(--border-color);
+            border-radius: 6px;
+            padding: 28px;
+            position: relative;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Kart Köşe Piksel Süslemeleri */
+        .game-card::after {
+            content: "";
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background-color: var(--card-accent, var(--neon-cyan));
+            box-shadow: -12px 0 0 rgba(255,255,255,0.15);
         }
 
         .game-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            transform: translateY(-6px);
+            border-color: var(--card-accent, var(--neon-cyan));
+            box-shadow: 8px 14px 0px rgba(0, 0, 0, 0.6), 0 0 25px var(--card-glow, rgba(56, 189, 248, 0.2));
+        }
+
+        /* Kartlara Özel Tema Renkleri */
+        .card-cat {
+            --card-accent: #fbbf24;
+            --card-glow: rgba(251, 191, 36, 0.25);
+            --btn-bg: #d97706;
+            --btn-shadow: #78350f;
+        }
+
+        .card-vice {
+            --card-accent: #f43f5e;
+            --card-glow: rgba(244, 63, 94, 0.25);
+            --btn-bg: #e11d48;
+            --btn-shadow: #881337;
+        }
+
+        .card-agent {
+            --card-accent: #10b981;
+            --card-glow: rgba(16, 185, 129, 0.25);
+            --btn-bg: #059669;
+            --btn-shadow: #064e3b;
+        }
+
+        /* Pixel Art Avatar Kutusu */
+        .pixel-art-box {
+            width: 72px;
+            height: 72px;
+            background: rgba(9, 13, 22, 0.7);
+            border: 2px solid var(--card-accent);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            box-shadow: inset 0 0 12px rgba(0,0,0,0.6);
+        }
+
+        .game-card:hover .pixel-art-box svg {
+            animation: float 1.8s ease-in-out infinite;
         }
 
         .game-title {
-            font-size: 1.5rem;
-            color: #38bdf8;
-            margin-bottom: 10px;
+            font-size: 1.15rem;
+            color: var(--card-accent);
+            margin-bottom: 14px;
+            line-height: 1.4;
         }
 
         .game-tags {
             display: flex;
             gap: 8px;
-            margin-bottom: 15px;
+            margin-bottom: 16px;
             flex-wrap: wrap;
         }
 
         .tag {
-            background-color: #334155;
-            color: #38bdf8;
+            background-color: rgba(9, 13, 22, 0.85);
+            color: #e2e8f0;
+            border: 1px solid var(--border-color);
             padding: 4px 10px;
-            border-radius: 15px;
-            font-size: 0.8rem;
-            font-weight: 600;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         .game-desc {
             color: #cbd5e1;
             font-size: 0.95rem;
-            margin-bottom: 20px;
+            margin-bottom: 26px;
         }
 
-        .btn {
-            display: inline-block;
-            background-color: #0284c7;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 8px;
+        /* Arcade Tarzı Kart Butonları */
+        .btn-card {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            background-color: var(--btn-bg);
+            color: #ffffff;
+            padding: 13px 18px;
+            border-radius: 4px;
             text-decoration: none;
-            font-weight: 600;
-            transition: background-color 0.2s;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 5px 0 var(--btn-shadow);
+            transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
         }
 
-        .btn:hover {
-            background-color: #0369a1;
+        .btn-card:hover {
+            filter: brightness(1.12);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 var(--btn-shadow);
         }
 
+        .btn-card:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 var(--btn-shadow);
+        }
+
+        /* Alt Bölüm / Tüm Oyunlar Bannerı */
+        .bottom-cta {
+            margin-top: 65px;
+            background: linear-gradient(135deg, #131b2e 0%, #1e293b 100%);
+            border: 3px dashed var(--neon-cyan);
+            border-radius: 8px;
+            padding: 36px 24px;
+            text-align: center;
+            animation: pulse-glow 4s infinite;
+        }
+
+        .bottom-cta h3 {
+            font-size: 1rem;
+            color: var(--neon-cyan);
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .bottom-cta p {
+            color: var(--text-muted);
+            margin-bottom: 22px;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
         footer {
             text-align: center;
             padding: 40px 20px;
-            color: #64748b;
-            border-top: 1px solid #334155;
-            margin-top: 60px;
+            color: var(--text-muted);
+            border-top: 3px solid var(--border-color);
+            margin-top: 70px;
+            background-color: rgba(9, 13, 22, 0.9);
+            font-size: 0.9rem;
+        }
+
+        .pixel-hearts {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 14px;
         }
     </style>
 </head>
 <body>
 
     <header>
-        <h1>Indie Game Studio</h1>
-        <p>2D Mobil Oyunlar & Bağımsız Oyun Geliştirme</p>
+        <!-- Pixel Art Gamepad İkonu -->
+        <div class="hero-icon">
+            <svg viewBox="0 0 16 16" shape-rendering="crispEdges" width="100%" height="100%">
+                <path fill="#38bdf8" d="M2 5h12v1h1v5h-1v1h-2v-1h-1v-1H5v1H4v1H2v-1H1V6h1V5z"/>
+                <path fill="#0f172a" d="M4 7h1v1h1v1H5v1H4V9H3V8h1V7zm7 0h1v1h-1V7zm2 1h1v1h-1V8zm-2 1h1v1h-1V9z"/>
+                <path fill="#f43f5e" d="M11 7h1v1h-1V7z"/>
+                <path fill="#fbbf24" d="M13 8h1v1h-1V8z"/>
+                <path fill="#10b981" d="M11 9h1v1h-1V9z"/>
+            </svg>
+        </div>
+
+        <div class="studio-badge pixel-font">
+            <span>★</span> TUNCAPP GAME STUDIO <span>★</span>
+        </div>
+
+        <h1 class="pixel-font">INDIE GAME STUDIO</h1>
+        <p>Retro ruhu modern mekaniklerle buluşturan 2D mobil oyun dünyası</p>
+
+        <!-- Tüm Oyunlarımız Butonu -->
+        <a href="https://play.google.com/store/apps/developer?id=tuncapp&hl=en" target="_blank" rel="noopener noreferrer" class="btn-all-games pixel-font">
+            <svg viewBox="0 0 16 16" shape-rendering="crispEdges" width="20" height="20">
+                <path fill="#ffffff" d="M2 2h5v5H2V2zm7 0h5v5H9V2zM2 9h5v5H2V9zm7 0h5v5H9V9z"/>
+            </svg>
+            Tüm Oyunlarımız
+        </a>
     </header>
 
     <div class="container">
-        <h2 class="section-title">Oyunlarımız</h2>
+        <div class="section-header">
+            <h2 class="section-title pixel-font">&lt; OYUNLARIMIZ &gt;</h2>
+            <p class="section-subtitle">Google Play Store'da yayında olan bağımsız yapımlarımız</p>
+        </div>
+
         <div class="games-grid">
             
             <!-- Gladimeow Card -->
-            <div class="game-card">
-                <h3 class="game-title">Gladimeow</h3>
-                <div class="game-tags">
-                    <span class="tag">Pixel Art</span>
-                    <span class="tag">Fighting</span>
-                    <span class="tag">Godot</span>
+            <div class="game-card card-cat">
+                <div>
+                    <!-- Pixel Art Gladyatör Kedi SVG -->
+                    <div class="pixel-art-box">
+                        <svg viewBox="0 0 16 16" shape-rendering="crispEdges" width="48" height="48">
+                            <!-- Kask & Kulaklar -->
+                            <path fill="#fbbf24" d="M3 2h2v2H3V2zm8 0h2v2h-2V2zM4 4h8v2H4V4z"/>
+                            <path fill="#f59e0b" d="M7 1h2v3H7V1z"/>
+                            <!-- Kedi Yüzü -->
+                            <path fill="#f8fafc" d="M3 6h10v6H3V6zm1 6h8v1H4v-1z"/>
+                            <!-- Gözler & Burun -->
+                            <path fill="#0f172a" d="M5 8h2v2H5V8zm4 0h2v2H9V8z"/>
+                            <path fill="#f43f5e" d="M7 10h2v1H7v-1z"/>
+                            <!-- Kılıç Detayı -->
+                            <path fill="#38bdf8" d="M14 5h1v5h-1V5z"/>
+                            <path fill="#fbbf24" d="M13 10h3v1h-3v-1z"/>
+                        </svg>
+                    </div>
+
+                    <h3 class="game-title pixel-font">Gladimeow</h3>
+                    <div class="game-tags">
+                        <span class="tag">Pixel Art</span>
+                        <span class="tag">Fighting</span>
+                        <span class="tag">Godot</span>
+                    </div>
+                    <p class="game-desc">Retro pixel art grafiklere sahip, gladyatör kedilerin arenasındaki kıyasıya dövüş mücadelesi! Özel kombolar ve eğlenceli mekanikler seni bekliyor.</p>
                 </div>
-                <p class="game-desc">Retro pixel art grafiklere sahip, gladyatör kedilerin arenasındaki kıyasıya dövüş mücadelesi! Özel kombolar ve eğlenceli mekanikler seni bekliyor.</p>
-                <a href="https://play.google.com/store/apps/developer?id=tuncapp&hl=en" target="_blank" rel="noopener noreferrer" class="btn">Google Play'de İncele</a>
+                <a href="https://play.google.com/store/apps/details?id=com.tunc.cat" target="_blank" rel="noopener noreferrer" class="btn-card">
+                    <span>▶</span> Google Play'de İncele
+                </a>
             </div>
 
             <!-- Vice Map Card -->
-            <div class="game-card">
-                <h3 class="game-title">Vice Map</h3>
-                <div class="game-tags">
-                    <span class="tag">2D Arcade</span>
-                    <span class="tag">Action</span>
-                    <span class="tag">Flutter</span>
+            <div class="game-card card-vice">
+                <div>
+                    <!-- Pixel Art Uçak & Polis Sireni SVG -->
+                    <div class="pixel-art-box">
+                        <svg viewBox="0 0 16 16" shape-rendering="crispEdges" width="48" height="48">
+                            <!-- Uçak Gövdesi -->
+                            <path fill="#38bdf8" d="M7 2h2v11H7V2z"/>
+                            <path fill="#f43f5e" d="M2 7h12v2H2V7zm3 5h6v1H5v-1z"/>
+                            <!-- Kokpit & Siren Işıkları -->
+                            <path fill="#f8fafc" d="M7 4h2v2H7V4z"/>
+                            <path fill="#fbbf24" d="M2 6h2v1H2V6zm10 0h2v1h-2V6z"/>
+                        </svg>
+                    </div>
+
+                    <h3 class="game-title pixel-font">Vice Map</h3>
+                    <div class="game-tags">
+                        <span class="tag">2D Arcade</span>
+                        <span class="tag">Action</span>
+                        <span class="tag">Flutter</span>
+                    </div>
+                    <p class="game-desc">Retro polis takibi ve uçak navigasyon mekaniklerine sahip aksiyon dolu 2D arcade oyunu. Polislerden kaçın, aranma seviyeni yönet ve en yüksek skora ulaş!</p>
                 </div>
-                <p class="game-desc">Retro polis takibi ve uçak navigasyon mekaniklerine sahip aksiyon dolu 2D arcade oyunu. Polislerden kaçın, aranma seviyeni yönet ve en yüksek skora ulaş!</p>
-                <a href="https://play.google.com/store/apps/developer?id=tuncapp&hl=en" target="_blank" rel="noopener noreferrer" class="btn">Google Play'de İncele</a>
+                <a href="https://play.google.com/store/apps/details?id=com.vicemap.fly" target="_blank" rel="noopener noreferrer" class="btn-card">
+                    <span>▶</span> Google Play'de İncele
+                </a>
             </div>
 
+            <!-- AgentCompany Card -->
+            <div class="game-card card-agent">
+                <div>
+                    <!-- Pixel Art Ajan / Robot SVG -->
+                    <div class="pixel-art-box">
+                        <svg viewBox="0 0 16 16" shape-rendering="crispEdges" width="48" height="48">
+                            <!-- Anten -->
+                            <path fill="#10b981" d="M7 1h2v2H7V1z"/>
+                            <!-- Kafa -->
+                            <path fill="#94a3b8" d="M3 3h10v8H3V3z"/>
+                            <!-- Siyah Ajan Gözlüğü -->
+                            <path fill="#090d16" d="M4 5h8v3H4V5z"/>
+                            <path fill="#38bdf8" d="M5 6h2v1H5V6zm4 0h2v1H9V6z"/>
+                            <!-- Kravat & Takım -->
+                            <path fill="#1e293b" d="M4 11h8v4H4v-4z"/>
+                            <path fill="#f43f5e" d="M7 11h2v3H7v-3z"/>
+                        </svg>
+                    </div>
+
+                    <h3 class="game-title pixel-font">AgentCompany</h3>
+                    <div class="game-tags">
+                        <span class="tag">Simulation</span>
+                        <span class="tag">Strategy</span>
+                        <span class="tag">2D</span>
+                    </div>
+                    <p class="game-desc">Kendi yapay zeka ajan şirketini kur, görevleri koordine et ve ekibini yöneterek projeleri başarıyla tamamla!</p>
+                </div>
+                <a href="https://play.google.com/store/apps/details?id=com.agent.company" target="_blank" rel="noopener noreferrer" class="btn-card">
+                    <span>▶</span> Google Play'de İncele
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Alt Tüm Oyunlarımız Vurgu Alanı -->
+        <div class="bottom-cta">
+            <h3 class="pixel-font">DAHA FAZLA MACERA MI ARIYORSUN?</h3>
+            <p>Geliştirici mağazamızı ziyaret ederek tüm oyunlarımıza ve yeni güncellemelerimize göz atabilirsin.</p>
+            <a href="https://play.google.com/store/apps/developer?id=tuncapp&hl=en" target="_blank" rel="noopener noreferrer" class="btn-all-games pixel-font">
+                Tüm Oyunlarımız ➔
+            </a>
         </div>
     </div>
 
     <footer>
-        <p>&copy; 2026 Developer Studio. Tüm hakları saklıdır.</p>
+        <!-- Pixel Art Can Barı / Kalpler -->
+        <div class="pixel-hearts">
+            <svg viewBox="0 0 9 8" shape-rendering="crispEdges" width="18" height="16"><path fill="#f43f5e" d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1V0z"/></svg>
+            <svg viewBox="0 0 9 8" shape-rendering="crispEdges" width="18" height="16"><path fill="#f43f5e" d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1V0z"/></svg>
+            <svg viewBox="0 0 9 8" shape-rendering="crispEdges" width="18" height="16"><path fill="#f43f5e" d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1V0z"/></svg>
+        </div>
+        <p>&copy; 2026 TuncApp Studio. Tüm hakları saklıdır.</p>
     </footer>
 
 </body>
